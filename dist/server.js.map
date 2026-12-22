@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": ["../../server.ts"],
+  "mappings": ";;;;;;+EACA,IAAMA,EAAe;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,86DACN,SAARC,EAAuBC,EAA0E,CACtGA,EAAG,OAAO,uBAAuB,IAAMF,CAAY,CACrD,CAFwBG,EAAAF,EAAA",
+  "names": ["instructions", "setup", "bb", "__name"]
+}
