@@ -1,14 +1,23 @@
 {
   "name": "bb-plugin-work-harness",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "keywords": ["bb-plugin"],
-  "engines": {"bb": ">=0.52", "bbPluginSdk": ">=0.6.255"},
+  "keywords": [
+    "bb-plugin"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
   "bb": {
     "name": "Work Harness",
-    "description": "Пять вопросов перед решением, один исполнитель, независимое ревью и разбор опыта для проектов Work.",
-    "branding": {"icon": "ListChecks"},
+    "description": "Work Harness: пять вопросов, прораб, независимое ревью и злой гений QA, разбор опыта и обзор команд.",
+    "branding": {
+      "icon": "ListChecks"
+    },
     "server": "./server.ts",
-    "skills": ["skills"]
+    "skills": [
+      "skills"
+    ]
   }
 }

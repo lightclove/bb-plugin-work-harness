@@ -12,16 +12,27 @@ $skills = [ordered]@{
   'learn' = 'В Work только по /learn или явной просьбе извлечь повторяемый опыт из задачи. Не запускай автоматически.'
 }
 $intro = @"
-Только в проектах каталога Work и их подтверждённых рабочих деревьях применяй Work Harness. Вне их пропусти этот блок. Определи корень Work по пути проекта или исходного checkout. Даже из вложенного Git-репозитория прочитай <Work>/AGENTS.md в корне Work и применимые проектные AGENTS.md, если они ещё не загружены. Если файл недоступен, сообщи об этом. Не обходи ограничения доступа. Перед выбором решения задай себе пять вопросов один раз, без анкеты и обязательного файла.
-$block
-Сохрани явно заданный способ. При неясной причине или высоком риске используй work-problem-framing. Обычно работай один. Только по явному запросу на конкретную задачу используй work-foreman для прораба, work-review для независимого ревью или work-learn для извлечения опыта. Если эквивалентный процесс уже загружен, не запускай второй. Навык не расширяет полномочия. В конце проверь исходный сценарий и отметь непроверенное.
+Только в проектах каталога Work и их подтверждённых рабочих деревьях применяй Work Harness. Вне их пропусти этот блок. Определи корень Work по пути проекта или исходного checkout. Даже из вложенного Git-репозитория прочитай <Work>/AGENTS.md в корне Work и применимые проектные AGENTS.md, если они ещё не загружены. Если файл недоступен, сообщи об этом. Не обходи ограничения доступа. Дальше следуй этим файлам; встроенные навыки work-* используй по их условиям.
 "@
+$intro = $intro.TrimEnd()
 $output = @{}
 foreach ($key in $skills.Keys) {
   $body = [IO.File]::ReadAllText((Join-Path $Work ".harness/$key.md"), $utf)
   if ($key -eq 'problem-framing') { $body = "$block`n`n$body" }
   $description = $skills[$key] | ConvertTo-Json -Compress
   $output["skills/work-$key/SKILL.md"] = "---`nname: work-$key`ndescription: $description`n---`n`n$($body.TrimEnd())`n"
+}
+
+$extraSkills = @('review-loop', 'qa-loop', 'harness')
+foreach ($key in $extraSkills) {
+  $src = Join-Path $HOME ".bb/skills/$key/SKILL.md"
+  if (Test-Path $src) {
+    $output["skills/$key/SKILL.md"] = [IO.File]::ReadAllText($src, $utf)
+  }
+}
+$harnessDoc = Join-Path $Work '.harness/HARNESS.md'
+if (Test-Path $harnessDoc) {
+  $output['skills/harness/HARNESS.md'] = [IO.File]::ReadAllText($harnessDoc, $utf)
 }
 $literal = $intro | ConvertTo-Json -Compress
 $output['server.ts'] = @"
